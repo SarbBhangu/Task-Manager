@@ -36,6 +36,14 @@ export default function App() {
     priority?: "low" | "medium" | "high";
   }>({});
 
+  const handleStatusChange = (taskId: string, newStatus: TaskStatus) => {
+    setTasks((prevTasks) =>
+      prevTasks.map((task) =>
+        task.id === taskId ? { ...task, status: newStatus } : task
+      )
+    );
+  };
+
 
   return (
     <>
