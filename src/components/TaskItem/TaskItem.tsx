@@ -1,6 +1,6 @@
 import type { TaskItemProps, TaskStatus } from "../../types";
 
-const TaskItem = (props: TaskItemProps) => {
+export const TaskItem = (props: TaskItemProps) => {
   return (
     <div>
       <h3>{props.task.title}</h3>

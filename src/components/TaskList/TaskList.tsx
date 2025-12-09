@@ -1,7 +1,7 @@
 import type { TaskListProps } from "../../types";
 import TaskItem from "../TaskItem/TaskItem";
 
-const TaskList = (props: TaskListProps) => {
+export const TaskList = (props: TaskListProps) => {
   return (
     <div>
       {props.tasks.map((task) => {
