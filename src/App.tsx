@@ -11,7 +11,7 @@ export default function App() {
     description: "Description for task 1",
     status: "pending",
     priority: "low",
-    dueDate: "2025-12-31",
+    dueDate: "12-31-2025",
   },
   {
     id: "2",
@@ -19,7 +19,7 @@ export default function App() {
     description: "Description for task 2",
     status: "in-progress",
     priority: "medium",
-    dueDate: "2025-11-15",
+    dueDate: "11-15-2025",
   },
   {
     id: "3",
@@ -27,7 +27,7 @@ export default function App() {
     description: "Description for task 3",
     status: "completed",
     priority: "high",
-    dueDate: "2025-10-01",
+    dueDate: "01-14-2025",
   }
   ]);
 
@@ -39,7 +39,7 @@ export default function App() {
   const handleStatusChange = (taskId: string, newStatus: TaskStatus) => {
     setTasks((prevTasks) =>
       prevTasks.map((task) =>
-        task.id === taskId ? { ...task, status: newStatus } : task
+      task.id === taskId ? { ...task, status: newStatus } : task
       )
     );
   };
@@ -48,10 +48,30 @@ export default function App() {
     setTasks((prevTasks) => prevTasks.filter((task) => task.id !== taskId));
   };
 
+  const handleFilterChange = (newFilters: {
+    status?: TaskStatus;
+    priority?: "low" | "medium" | "high";
+  }) => {
+    setFilters(newFilters);
+  };
+
+  const filteredTasks = tasks.filter((task) => {
+  const statusMatch = !filters.status || task.status === filters.status;
+  const priorityMatch = !filters.priority || task.priority === filters.priority;
+    return statusMatch && priorityMatch;
+  });
 
   return (
-    <>
-      App
-    </>
+    <div>
+      <h1>Task Manager</h1>
+
+      <TaskFilter onFilterChange={handleFilterChange} />
+
+      <TaskList
+        tasks={filteredTasks}
+        onStatusChange={handleStatusChange}
+        onDelete={handleDelete}
+      />
+    </div>
   );
 }
