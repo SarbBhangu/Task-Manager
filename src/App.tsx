@@ -44,6 +44,10 @@ export default function App() {
     );
   };
 
+  const handleDelete = (taskId: string) => {
+    setTasks((prevTasks) => prevTasks.filter((task) => task.id !== taskId));
+  };
+
 
   return (
     <>
