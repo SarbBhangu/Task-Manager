@@ -29,7 +29,13 @@ export default function App() {
     priority: "high",
     dueDate: "2025-10-01",
   }
-]);
+  ]);
+
+  const [filters, setFilters] = useState<{
+    status?: TaskStatus;
+    priority?: "low" | "medium" | "high";
+  }>({});
+
 
   return (
     <>
